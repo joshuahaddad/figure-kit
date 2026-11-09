@@ -1,0 +1,5 @@
+.media/
+__pycache__/
+lab/media/
+lab/round*/
+lab/*.gif

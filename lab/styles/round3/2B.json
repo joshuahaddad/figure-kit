@@ -1,0 +1,38 @@
+{
+ "font": "CMU Concrete",
+ "stroke": [
+  6,
+  3,
+  8
+ ],
+ "radius": 0.12,
+ "margin": 0.5,
+ "framing": "mat",
+ "page": "#FFFFFF",
+ "card_inset_px": 6,
+ "card_radius_px": 14,
+ "sizes": {
+  "small": 30,
+  "body": 38,
+  "title": 48,
+  "math": 57
+ },
+ "tex_preamble": "\\usepackage[euler-digits]{eulervm}",
+ "border_color": "#6E6878",
+ "border_px": 2,
+ "chart_x": -1.0,
+ "symbols": "math",
+ "mat_color": "#1B1922",
+ "colors": {
+  "bg": "#16141C",
+  "surface": "#211E29",
+  "rule": "#2E2A38",
+  "muted": "#8A8696",
+  "ink": "#ECEAF0",
+  "primary": "#E69F00",
+  "secondary": "#56B4E9",
+  "accent": "#CC79A7",
+  "target": "#5CCB9A",
+  "error": "#F2795A"
+ }
+}

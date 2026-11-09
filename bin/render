@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs inside the figure-kit image, from an article repo mounted at /work:
+#   render            # every animations/*.py
+#   render lookup     # just animations/lookup.py
+# Writes figures/<name>.gif, or figures/<name>.png when the scene has no animation.
+set -euo pipefail
+cd /work
+export PYTHONPATH=/opt/figure-kit/figkit:/work${PYTHONPATH:+:$PYTHONPATH}  # `import style`, and the repo root for reference code
+names=("$@")
+[ ${#names[@]} -eq 0 ] && names=($(cd animations && ls *.py | sed 's/\.py$//'))
+mkdir -p figures
+for n in "${names[@]}"; do
+  rm -rf ".media/images/$n"
+  # Lossless PNG frames, then our own GIF step (frames_to_gif.py): Manim's GIF dithers.
+  (cd animations && manim -qm --format png --media_dir /work/.media "$n.py")
+  f=(.media/images/$n/*.png); ext=gif; [ ${#f[@]} -gt 1 ] || ext=png  # one frame: a still
+  python /opt/figure-kit/figkit/frames_to_gif.py ".media/images/$n" "figures/$n.$ext"
+  echo "wrote figures/$n.$ext ($(du -h "figures/$n.$ext" | cut -f1))"
+done

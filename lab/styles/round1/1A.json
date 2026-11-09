@@ -1,0 +1,32 @@
+{
+ "font": "",
+ "stroke": [
+  6,
+  3,
+  8
+ ],
+ "radius": 0.12,
+ "margin": 0.5,
+ "framing": "full",
+ "page": "#FFFFFF",
+ "card_inset_px": 12,
+ "card_radius_px": 24,
+ "sizes": {
+  "title": 44,
+  "body": 32,
+  "small": 26,
+  "math": 48
+ },
+ "colors": {
+  "bg": "#1E1424",
+  "surface": "#2A1D33",
+  "rule": "#3B2A44",
+  "muted": "#8C7C96",
+  "ink": "#EDE6F0",
+  "primary": "#F2A541",
+  "secondary": "#6CB8F0",
+  "accent": "#C79BF2",
+  "target": "#5CCB9A",
+  "error": "#F2795A"
+ }
+}
