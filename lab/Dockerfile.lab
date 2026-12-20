@@ -1,5 +1,5 @@
 # Manim v0.19.0 plus the fonts and TeX packages the round-2 style tests need.
-# Build with: docker build --network host -t figure-kit-lab -f Dockerfile.lab .  (default build network could not reach the TeX mirror)
+# Build with: docker build -t figure-kit-lab -f Dockerfile.lab .
 FROM manimcommunity/manim:v0.19.0
 USER root
 # TL 2024 is frozen, so tlmgr must use the historic repo. txfonts: newtxsf draws symbols from it (else dvisvgm drops glyphs).

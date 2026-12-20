@@ -10,7 +10,7 @@ set -euo pipefail; cd "$(dirname "$0")"
 TAG=v0.1.0
 KIT=${FIGURE_KIT:-https://github.com/joshuahaddad/figure-kit.git#$TAG}  # or FIGURE_KIT=~/writing-repos/figure-kit
 IMAGE=figure-kit:$TAG
-docker image inspect $IMAGE >/dev/null 2>&1 || docker build --network host -t $IMAGE "$KIT"
+docker image inspect $IMAGE >/dev/null 2>&1 || docker build -t $IMAGE "$KIT"
 docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work $IMAGE render "$@"
 ```
 
@@ -32,7 +32,7 @@ A near-black plate in a 6 px mat with rounded corners, so it reads as a card on 
 - Held frames are merged into one long frame, so `frames.py` samples by duration, not index.
 - The palette pins every style colour first, so rare colours aren't dropped by quantising.
 - No white fills or opacity on the dark plate: they show as grey slabs and brown orange.
-- `docker build --network host`: the default build network can't reach the TeX mirror. TeX Live 2024 is frozen, so `tlmgr` uses the historic repo.
+- TeX Live 2024 is frozen, so `tlmgr` uses the historic repo.
 
 ## Versioning
 

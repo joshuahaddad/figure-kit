@@ -1,6 +1,5 @@
 # Manim v0.19.0, the style's fonts (Euler maths via eulervm, CMU Serif text) and figkit.
-# Build: docker build --network host -t figure-kit:<tag> <this repo or its git URL#tag>
-# (--network host: the default build network could not reach the TeX mirror.)
+# Build: docker build -t figure-kit:<tag> <this repo or its git URL#tag>
 FROM manimcommunity/manim:v0.19.0
 USER root
 # TeX Live 2024 is frozen, so tlmgr must use the historic repo.
