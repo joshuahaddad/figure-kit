@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 IMAGE=figure-kit:test
-docker build --network host -t $IMAGE .
+docker build -t $IMAGE .
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 mkdir "$work/animations" && cp examples/hello.py "$work/animations/"
 docker run --rm -u "$(id -u):$(id -g)" -v "$work":/work $IMAGE render hello
